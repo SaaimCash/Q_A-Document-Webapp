@@ -1,4 +1,5 @@
-# AI RAG Lab
+# AI RAG App
+
 
 AI RAG Lab is a small, NotebookLM-inspired document Q&A application. Upload documents, ask questions about their contents, and get answers grounded in passages retrieved from those documents, with source and page citations where available.
 
