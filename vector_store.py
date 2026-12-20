@@ -20,7 +20,7 @@ def process_and_store_document(file_path: str, original_filename: str = None):
         raise FileNotFoundError(f"File not found: {file_path}")
 
     display_name = original_filename or os.path.basename(file_path)
-    print(f"\n1. Loading document: {display_name} from: {file_path}")
+    # print(f"\n1. Loading document: {display_name} from: {file_path}")
 
     # Select loader based on file extension
     ext = os.path.splitext(file_path)[1].lower()
@@ -36,7 +36,7 @@ def process_and_store_document(file_path: str, original_filename: str = None):
         raise ValueError(f"Unsupported file format '{ext}'. Supported formats: .pdf, .txt, .md, .docx, .csv, .json")
 
     raw_documents = loader.load()
-    print(f"Loaded {len(raw_documents)} raw page(s)/document(s).")
+    # print(f"Loaded {len(raw_documents)} raw page(s)/document(s).")
 
     # Clean metadata so source is always the clean filename, not a temporary path
     for doc in raw_documents:
@@ -49,9 +49,9 @@ def process_and_store_document(file_path: str, original_filename: str = None):
         length_function=len
     )
     chunks = text_splitter.split_documents(raw_documents)
-    print(f"2. Created {len(chunks)} text chunks.")
+    # print(f"2. Created {len(chunks)} text chunks.")
 
-    print("3. Loading embedding model & connecting to ChromaDB...")
+    # print("3. Loading embedding model & connecting to ChromaDB...")
     embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
     vectorstore = Chroma(
@@ -62,12 +62,12 @@ def process_and_store_document(file_path: str, original_filename: str = None):
     # DE-DUP GUARD: remove any chunks already in the store from this same source
     existing = vectorstore.get(where={"source": display_name})
     if existing["ids"]:
-        print(f"   Found {len(existing['ids'])} existing chunk(s) from this file — replacing them.")
+        # print(f"   Found {len(existing['ids'])} existing chunk(s) from this file — replacing them.")
         vectorstore.delete(ids=existing["ids"])
 
     vectorstore.add_documents(chunks)
 
-    print("Success! Document processed and saved into ChromaDB.\n")
+    # print("Success! Document processed and saved into ChromaDB.\n")
     return vectorstore
 
 

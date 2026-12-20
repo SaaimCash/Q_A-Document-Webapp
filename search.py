@@ -7,14 +7,14 @@ from langchain_huggingface import HuggingFaceEmbeddings
 # RE-LOAD the embedding model
 # same embedding model used to save the vectors!
 
-print("Loading embedding model...")
+# print("Loading embedding model...")
 embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 
 # CONNECTS TO THE EXISTING DATABASE
 # passed 'persist_directory' pointing to our './chroma_db' folder.
 # This means we do NOT need to re-process our raw files!
-print("Connecting to local ChromaDB...")
+# print("Connecting to local ChromaDB...")
 vectorstore = Chroma(
     persist_directory="./chroma_db",
     embedding_function=embedding_model
@@ -26,8 +26,8 @@ vectorstore = Chroma(
 
 user_query = "What is the timeline for getting my money back?"
 
-print(f"\nUser Query: '{user_query}'")
-print("Searching vector database for top matching chunks...\n")
+# print(f"\nUser Query: '{user_query}'")
+# print("Searching vector database for top matching chunks...\n")
 
 # RUN SIMILARITY SEARCH
 # Then returns the TOP 2 most relevant chunks.
@@ -37,5 +37,6 @@ results = vectorstore.similarity_search(user_query, k=2)
 # Prints the context
 
 for idx, doc in enumerate(results):
-    print(f"=== RETRIEVED CHUNK {idx + 1} ===")
-    print(f"Content: {doc.page_content}\n")
+    # print(f"=== RETRIEVED CHUNK {idx + 1} ===")
+    # print(f"Content: {doc.page_content}\n")
+    pass

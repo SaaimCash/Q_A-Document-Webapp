@@ -10,7 +10,7 @@ documents = [
     "Feature D: Payment processing supports Stripe and PayPal. Refunds take 5-7 business days to process.",
 ]
 
-print(f"Total raw documents loaded: {len(documents)}")
+# print(f"Total raw documents loaded: {len(documents)}")
 
 # CHUNKER CONFIGURATION
 # Each chunk will be around 100 characters max.
@@ -28,9 +28,10 @@ chunks = text_splitter.create_documents(documents)
 
 
 # Output
-print(f"Total chunks created: {len(chunks)}\n")
+# print(f"Total chunks created: {len(chunks)}\n")
 
 for idx, chunk in enumerate(chunks):
-    print(f"--- CHUNK {idx + 1} ---")
-    print(f"Content: {chunk.page_content}")
-    print(f"Character Length: {len(chunk.page_content)}\n")
+    # print(f"--- CHUNK {idx + 1} ---")
+    # print(f"Content: {chunk.page_content}")
+    # print(f"Character Length: {len(chunk.page_content)}\n")
+    pass

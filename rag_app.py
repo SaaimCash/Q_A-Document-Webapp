@@ -34,7 +34,7 @@ MODEL = "groq/qwen/qwen3.8-27b"
 
 CHROMA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chroma_db")
 
-print("1. Loading embedding model & connecting to local ChromaDB...")
+# print("1. Loading embedding model & connecting to local ChromaDB...")
 embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 vectorstore = Chroma(
@@ -69,16 +69,16 @@ llm = ChatLiteLLM(model=MODEL, temperature=0)
 # DEFINES THE COMPLETE RAG EXECUTION PIPELINE
 
 def ask_rag(user_question: str):
-    print(f"\n==========================================")
-    print(f"USER QUESTION: '{user_question}'")
-    print(f"==========================================")
+    # print(f"\n==========================================")
+    # print(f"USER QUESTION: '{user_question}'")
+    # print(f"==========================================")
     
     # Retrieves relevant text chunks from ChromaDB
     matching_docs = retriever.invoke(user_question)
     context_text = "\n\n".join([doc.page_content for doc in matching_docs])
     
-    print("\n[1. RETRIEVED CONTEXT FROM CHROMADB]")
-    print(context_text)
+    # print("\n[1. RETRIEVED CONTEXT FROM CHROMADB]")
+    # print(context_text)
     
     # Fills prompt template with retrieved context + user question
     formatted_messages = prompt_template.format_prompt(
@@ -87,11 +87,11 @@ def ask_rag(user_question: str):
     ).to_messages()
 
     # Passes formatted messages into LLM via the standard .invoke() interface
-    print(f"\n[2. GENERATING ANSWER VIA {MODEL.upper()}...]")
+    # print(f"\n[2. GENERATING ANSWER VIA {MODEL.upper()}...]")
     response = llm.invoke(formatted_messages)
     
-    print("\n[3. FINAL GROUNDED AI ANSWER]")
-    print(response.content)
+    # print("\n[3. FINAL GROUNDED AI ANSWER]")
+    # print(response.content)
 
 
 if __name__ == "__main__":
