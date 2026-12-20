@@ -1404,3 +1404,19 @@ const scrollToBottom = async () => {
   }
 }
 </style>
+
+<style>
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+</style>
